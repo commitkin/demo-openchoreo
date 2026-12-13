@@ -1,0 +1,12 @@
+Command verification before the dependency upgrade
+https://github.com/commitkin/demo-openchoreo/actions/runs/49166370809
+Producer 2742ba7b964f343b305addee05880cb30f31cb32 from client_golang v1.24.0 (48dd383f94cc36bb0179724166383effd9f64847)
+Consumer 1a75250696abff1e0095b8288acaf8131d7297e5 from OpenChoreo 287429430b79e4b7d1c14734168e3c28c4cced88
+go test ./internal/prometheus
+
+Selected lines from the verification workflow
+downstream	Run downstream tests	2026-12-13T21:29:55.1767827Z   COMMITKIN_GO_IMAGE: golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f
+downstream	Run downstream tests	2026-12-13T21:29:55.1779906Z   COMMITKIN_BINARY_SHA256: 0accea92adf72b7af9e8e5aeb730fbad86e4e63132eae56aa07f83d7d604424b
+downstream	Run downstream tests	2026-12-13T21:31:02.8781456Z COMMITKIN_PACKAGE {"artifact":"7bd4342c895aa40d4c6b8e84b0e1728982f01ebc75b5bad38520b34d9f6a69d4","dependencies":"11e715865833be76973dc25b4bc2354827bba4ff7a742ce06acfaf51715364b6","installed":"7bd4342c895aa40d4c6b8e84b0e1728982f01ebc75b5bad38520b34d9f6a69d4","selected_version":"v1.24.0"}
+downstream	Run downstream tests	2026-12-13T21:31:02.8783945Z COMMITKIN_TEST_START
+downstream	Run downstream tests	2026-12-13T21:31:23.0858718Z COMMITKIN_RESULTS {"Passed":84,"Failures":null}

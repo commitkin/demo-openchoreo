@@ -1,0 +1,16 @@
+Separate local control on Linux amd64, Go 1.27.5, Docker networking disabled
+golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f
+Commitkin Go suite from 0bda097299995611b4059b0a10232cfe463e9fa6, x/mod v0.44.0
+
+Candidate bf545132dc7996428a067fa930de2568b0554c4e (client_golang ecdb8254ba61833e0da67b4ffdc1d912942e8a3e)
+Consumer cd7e1e2971452bc1bc6b5325298de81c9d032c2f (OpenChoreo 5150b8a12e1416532db9db760bfca967c7c21603)
+Only internal/prometheus/client.go changes, exactly as in 5eb75c9baac2f1028ad60bcbb2e2dd09863edf6f.
+HealthCheck, QueryRangeTimeSeries and QueryInstant discard Infos with _.
+Same extracted candidate ZIP and selected dependency graph as both failing attempts.
+go test ./internal/prometheus (runner adds -mod=readonly -json -count=1)
+
+fixed candidate, expected exit 0
+COMMITKIN_PACKAGE {"artifact":"d4265a7ff075da7be0e5a586c4adbf3a7a562368aefef13ad05bf012a7c2c51a","dependencies":"cb59e21eb29e7d43a9405638e7e3cb85aa04e96399fbc500d48b9335065d416c","installed":"d4265a7ff075da7be0e5a586c4adbf3a7a562368aefef13ad05bf012a7c2c51a","selected_version":"v1.25.0"}
+COMMITKIN_TEST_START
+COMMITKIN_RESULTS {"Passed":84,"Failures":null}
+exit=0

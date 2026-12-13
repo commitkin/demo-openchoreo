@@ -1,0 +1,62 @@
+Published modules, no local replacements. Linux amd64, networking off after preparation.
+Command: go test -mod=readonly -count=1 ./internal/prometheus
+after = pre-fix OpenChoreo 5150b8a12e14. fixed = same with only the client.go patch from 5eb75c9baac2.
+Each uses the same module graph from the pre-fix consumer except for the client_golang requirement.
+other-modules is the output of go list -mod=readonly -m all excluding github.com/prometheus/client_golang.
+
+after v1.24.0
+go version go1.27.5 linux/amd64
+all modules verified
+{
+	"Path": "github.com/prometheus/client_golang",
+	"Version": "v1.24.0",
+	"Time": "2026-07-20T12:43:24Z",
+	"Dir": "/go/pkg/mod/github.com/prometheus/client_golang@v1.24.0",
+	"GoMod": "/go/pkg/mod/cache/download/github.com/prometheus/client_golang/@v/v1.24.0.mod",
+	"GoVersion": "1.25.0",
+	"Sum": "h1:5XStIklKuAtJSNpdD3s8XJj/Yv78IQmE1kbNk87JrAI=",
+	"GoModSum": "h1:QcsNdotprC2nS4BTM2ucbcqxd2CeXTEa9jW7zHO9iDE="
+}
+/go/pkg/mod/github.com/prometheus/client_golang@v1.24.0/api/prometheus/v1
+f21f2eda6b8e37f327ad933d83496d1249bb6ec5a2b56554997f83dbc009c935  other-modules
+ok  	github.com/openchoreo/community-modules/observability-metrics-prometheus/internal/prometheus	0.109s
+exit=0
+after v1.25.0
+go version go1.27.5 linux/amd64
+all modules verified
+{
+	"Path": "github.com/prometheus/client_golang",
+	"Version": "v1.25.0",
+	"Time": "2026-10-08T13:00:24Z",
+	"Dir": "/go/pkg/mod/github.com/prometheus/client_golang@v1.25.0",
+	"GoMod": "/go/pkg/mod/cache/download/github.com/prometheus/client_golang/@v/v1.25.0.mod",
+	"GoVersion": "1.26.0",
+	"Sum": "h1:cDtW1TcFsMi1RJc8khwCKB4VhzwV04aKqbYtNOXuiK0=",
+	"GoModSum": "h1:j2X/4/kaQHLPnmyEU8zjmkndo1T317VpCIQEml8LTKk="
+}
+/go/pkg/mod/github.com/prometheus/client_golang@v1.25.0/api/prometheus/v1
+f21f2eda6b8e37f327ad933d83496d1249bb6ec5a2b56554997f83dbc009c935  other-modules
+# github.com/openchoreo/community-modules/observability-metrics-prometheus/internal/prometheus [github.com/openchoreo/community-modules/observability-metrics-prometheus/internal/prometheus.test]
+internal/prometheus/client.go:78:15: assignment mismatch: 3 variables but c.api.Query returns 4 values
+internal/prometheus/client.go:99:27: assignment mismatch: 3 variables but c.api.QueryRange returns 4 values
+internal/prometheus/client.go:121:27: assignment mismatch: 3 variables but c.api.Query returns 4 values
+FAIL	github.com/openchoreo/community-modules/observability-metrics-prometheus/internal/prometheus [build failed]
+FAIL
+exit=1
+fixed v1.25.0
+go version go1.27.5 linux/amd64
+all modules verified
+{
+	"Path": "github.com/prometheus/client_golang",
+	"Version": "v1.25.0",
+	"Time": "2026-10-08T13:00:24Z",
+	"Dir": "/go/pkg/mod/github.com/prometheus/client_golang@v1.25.0",
+	"GoMod": "/go/pkg/mod/cache/download/github.com/prometheus/client_golang/@v/v1.25.0.mod",
+	"GoVersion": "1.26.0",
+	"Sum": "h1:cDtW1TcFsMi1RJc8khwCKB4VhzwV04aKqbYtNOXuiK0=",
+	"GoModSum": "h1:j2X/4/kaQHLPnmyEU8zjmkndo1T317VpCIQEml8LTKk="
+}
+/go/pkg/mod/github.com/prometheus/client_golang@v1.25.0/api/prometheus/v1
+f21f2eda6b8e37f327ad933d83496d1249bb6ec5a2b56554997f83dbc009c935  other-modules
+ok  	github.com/openchoreo/community-modules/observability-metrics-prometheus/internal/prometheus	0.112s
+exit=0

@@ -1,0 +1,30 @@
+Commitkin / downstream compatibility, production App commitkin (2043789)
+https://github.com/commitkin/demo-client-golang/pull/1/checks?check_run_id=151247570350
+Comparison 01a27151-f6aa-7947-adbd-ef6d956dbc84
+Execution 01a27151-f6b2-796b-ae84-6260b1938d2c
+https://github.com/commitkin/demo-openchoreo/actions/runs/49166637509
+
+Base b245058ae056a567febb6c47b1d40910bc798b90 (prometheus/client_golang 436bf2e0fb60e01c242623817c5786f3952918d7)
+Head bf545132dc7996428a067fa930de2568b0554c4e (prometheus/client_golang ecdb8254ba61833e0da67b4ffdc1d912942e8a3e)
+Proposed merge eb735a45595f74cda1f9071f87c3465aeb678741
+Head and merge tree ede81368a7966c21709dc010e89678be2cdb1405
+Consumer cd7e1e2971452bc1bc6b5325298de81c9d032c2f (openchoreo/community-modules 5150b8a12e1416532db9db760bfca967c7c21603)
+
+go test ./internal/prometheus (runner adds -mod=readonly -json -count=1)
+The first attempt installs the base ZIP, the next two install the proposed merge ZIP.
+selected_version is the replaced requirement, not the source of the code under test.
+The dependencies field is the SHA-256 digest of other-modules.jsonl (223 modules).
+See candidate-with-fix.log for the separate control.
+
+Selected lines from the consumer workflow, in order
+downstream	Run downstream tests	2026-12-13T21:32:13.6415684Z   COMMITKIN_GO_IMAGE: golang:1.27.5-bookworm@sha256:d4287285014a0f2664e06158c254c19ac707abbdc2120e66cf6a5b6b6d29ed8f
+downstream	Run downstream tests	2026-12-13T21:32:13.6426016Z   COMMITKIN_BINARY_SHA256: 0accea92adf72b7af9e8e5aeb730fbad86e4e63132eae56aa07f83d7d604424b
+downstream	Run downstream tests	2026-12-13T21:33:16.1047684Z COMMITKIN_PACKAGE {"artifact":"a1b5a3f1b1ce082608711eebaef37c56b1cb31f48ce77643939a0508bc0e21f2","dependencies":"cb59e21eb29e7d43a9405638e7e3cb85aa04e96399fbc500d48b9335065d416c","installed":"a1b5a3f1b1ce082608711eebaef37c56b1cb31f48ce77643939a0508bc0e21f2","selected_version":"v1.25.0"}
+downstream	Run downstream tests	2026-12-13T21:33:16.1050195Z COMMITKIN_TEST_START
+downstream	Run downstream tests	2026-12-13T21:33:38.9122627Z COMMITKIN_RESULTS {"Passed":84,"Failures":null}
+downstream	Run downstream tests	2026-12-13T21:33:45.7143882Z COMMITKIN_PACKAGE {"artifact":"d4265a7ff075da7be0e5a586c4adbf3a7a562368aefef13ad05bf012a7c2c51a","dependencies":"cb59e21eb29e7d43a9405638e7e3cb85aa04e96399fbc500d48b9335065d416c","installed":"d4265a7ff075da7be0e5a586c4adbf3a7a562368aefef13ad05bf012a7c2c51a","selected_version":"v1.25.0"}
+downstream	Run downstream tests	2026-12-13T21:33:45.7147360Z COMMITKIN_TEST_START
+downstream	Run downstream tests	2026-12-13T21:34:08.0504965Z COMMITKIN_RESULTS {"Passed":0,"Failures":["Downstream build failed · github.com/openchoreo/community-modules/observability-metrics-prometheus/internal/prometheus · internal/prometheus/client.go:121:27: assignment mismatch: 3 variables but c.api.Query returns 4 values | internal/prometheus/client.go:78:15: assignment mismatch: 3 variables but c.api.Query returns 4 values | internal/prometheus/client.go:99:27: assignment mismatch: 3 variables but c.api.QueryRange returns 4 values"]}
+downstream	Run downstream tests	2026-12-13T21:34:14.4702747Z COMMITKIN_PACKAGE {"artifact":"d4265a7ff075da7be0e5a586c4adbf3a7a562368aefef13ad05bf012a7c2c51a","dependencies":"cb59e21eb29e7d43a9405638e7e3cb85aa04e96399fbc500d48b9335065d416c","installed":"d4265a7ff075da7be0e5a586c4adbf3a7a562368aefef13ad05bf012a7c2c51a","selected_version":"v1.25.0"}
+downstream	Run downstream tests	2026-12-13T21:34:14.4707006Z COMMITKIN_TEST_START
+downstream	Run downstream tests	2026-12-13T21:34:37.0794503Z COMMITKIN_RESULTS {"Passed":0,"Failures":["Downstream build failed · github.com/openchoreo/community-modules/observability-metrics-prometheus/internal/prometheus · internal/prometheus/client.go:121:27: assignment mismatch: 3 variables but c.api.Query returns 4 values | internal/prometheus/client.go:78:15: assignment mismatch: 3 variables but c.api.Query returns 4 values | internal/prometheus/client.go:99:27: assignment mismatch: 3 variables but c.api.QueryRange returns 4 values"]}
