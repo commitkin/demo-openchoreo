@@ -1,0 +1,52 @@
+# Copyright 2026 The OpenChoreo Authors
+# SPDX-License-Identifier: Apache-2.0
+
+{{- if eq .Values.global.installationMode "multiClusterExporter" }}
+apiVersion: monitoring.coreos.com/v1alpha1
+kind: PrometheusAgent
+metadata:
+  name: openchoreo-prometheus-agent
+  namespace: {{ .Release.Namespace }}
+spec:
+  serviceAccountName: openchoreo-prometheus-agent
+  serviceMonitorNamespaceSelector: {}
+  serviceMonitorSelector: {}
+  podMonitorSelector: {}
+  podMonitorNamespaceSelector: {}
+  remoteWrite:
+    - url: {{ .Values.prometheusCustomizations.http.observabilityPlaneUrl | quote }}
+      {{- if .Values.prometheusCustomizations.remoteWrite.tlsInsecureSkipVerify }}
+      tlsConfig:
+        insecureSkipVerify: true
+      {{- end }}
+      queueConfig:
+        capacity: 2500
+        maxShards: 200
+        minShards: 1
+        maxSamplesPerSend: 500
+        batchSendDeadline: 5s
+        minBackoff: 30ms
+        maxBackoff: 100ms
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      cpu: 200m
+      memory: 256Mi
+  {{- with .Values.prometheusCustomizations.agent.persistence }}
+  {{- if .enabled }}
+  storage:
+    volumeClaimTemplate:
+      spec:
+        accessModes:
+          - {{ .accessMode }}
+        resources:
+          requests:
+            storage: {{ .size }}
+        {{- if .storageClassName }}
+        storageClassName: {{ .storageClassName | quote }}
+        {{- end }}
+  {{- end }}
+  {{- end }}
+{{- end }}
